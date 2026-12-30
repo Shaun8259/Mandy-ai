@@ -49,7 +49,7 @@ The [FastAPI backend](backend/README.md) is available as a local development alt
 
 ## Portfolio downloads
 
-The [v1.1.0 release](https://github.com/Shaun8259/Mandy-ai/releases/tag/v1.1.0) includes a signed Android preview and an unsigned iOS package. The preview uses simulated replies and local themes. Configure Firebase and a relay for the full connected experience. The iOS package is unsigned. It needs Apple signing and provisioning before it can be installed on an iPhone.
+The [latest release](https://github.com/Shaun8259/Mandy-ai/releases/latest) includes a signed Android preview and an unsigned iOS package. The preview uses simulated replies and local themes. Configure Firebase and a relay for the full connected experience. The iOS package is unsigned. It needs Apple signing and provisioning before it can be installed on an iPhone.
 
 ## Verification
 

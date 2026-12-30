@@ -16,14 +16,14 @@ class MandyPortfolioApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<MandyPalette>(
-    valueListenable: activeMandyPalette,
-    builder: (context, palette, child) => MaterialApp(
-      title: 'MANDY AI',
-      debugShowCheckedModeBanner: false,
-      theme: buildMandyTheme(),
-      home: const _PreviewHome(),
-    ),
-  );
+        valueListenable: activeMandyPalette,
+        builder: (context, palette, child) => MaterialApp(
+          title: 'MANDY AI',
+          debugShowCheckedModeBanner: false,
+          theme: buildMandyTheme(),
+          home: const _PreviewHome(),
+        ),
+      );
 }
 
 class _PreviewHome extends StatefulWidget {
@@ -35,9 +35,12 @@ class _PreviewHome extends StatefulWidget {
 
 class _PreviewHomeState extends State<_PreviewHome> {
   final _examples = <String, String>{
-    'Do you have a boyfriend?': 'I’m an AI companion. My character has a fictional relationship story, and you can explore the app without sharing any personal details.',
-    'What makes our relationship special?': 'Make space for the small things, like asking about each other’s day and noticing what makes the other person feel understood.',
-    'Plan a cute date for us': 'Try a sunset walk with your favourite takeaway, then each pick one song to share.',
+    'MANDY, do you have a boyfriend?':
+        'I’m an AI companion. My character has a fictional relationship story, and you can explore the app without sharing any personal details.',
+    'What makes our relationship special?':
+        'Make space for the small things, like asking about each other’s day and noticing what makes the other person feel understood.',
+    'Can you plan a cute, thoughtful date for us?':
+        'Try a sunset walk with your favourite takeaway, then each pick one song to share.',
   };
   final _recent = <String>[];
 
@@ -49,7 +52,8 @@ class _PreviewHomeState extends State<_PreviewHome> {
       builder: (context) => AlertDialog(
         title: Text(question),
         content: Text(
-          _examples[question] ?? 'This preview runs locally. Try one of the suggested questions to see a sample conversation.',
+          _examples[question] ??
+              'This preview runs locally. Try one of the suggested questions to see a sample conversation.',
         ),
         actions: [
           TextButton(
@@ -96,28 +100,28 @@ class _PreviewHomeState extends State<_PreviewHome> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('Portfolio preview'),
-      actions: [
-        IconButton(
-          tooltip: 'Choose a theme',
-          icon: const Icon(Icons.palette_outlined),
-          onPressed: () => Navigator.of(context).push<void>(
-            MaterialPageRoute(builder: (_) => const ThemeChooserScreen()),
+        appBar: AppBar(
+          title: const Text('Portfolio preview'),
+          actions: [
+            IconButton(
+              tooltip: 'Choose a theme',
+              icon: const Icon(Icons.palette_outlined),
+              onPressed: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const ThemeChooserScreen()),
+              ),
+            ),
+          ],
+        ),
+        body: PetalBackground(
+          child: SafeArea(
+            top: false,
+            child: HomeScreen(
+              name: 'there',
+              onQuickQuestion: _openExample,
+              onOpenRecentChats: _showRecent,
+              onOpenVoice: _showVoiceInfo,
+            ),
           ),
         ),
-      ],
-    ),
-    body: PetalBackground(
-      child: SafeArea(
-        top: false,
-        child: HomeScreen(
-          name: 'there',
-          onQuickQuestion: _openExample,
-          onOpenRecentChats: _showRecent,
-          onOpenVoice: _showVoiceInfo,
-        ),
-      ),
-    ),
-  );
+      );
 }
