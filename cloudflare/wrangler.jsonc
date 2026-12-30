@@ -1,0 +1,10 @@
+{
+  "name": "mandy-ai-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "vars": {
+    "FIREBASE_PROJECT_ID": "mandy-ai",
+    "NVIDIA_MODEL": "nvidia/nemotron-3.5-lightning-30b-a3b"
+  }
+}

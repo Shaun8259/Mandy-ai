@@ -1,0 +1,9 @@
+class ChatMessage {
+  ChatMessage({required this.text, required this.isUser, DateTime? time, this.imagePath, this.id})
+      : time = time ?? DateTime.now();
+  final String text;
+  final bool isUser;
+  final DateTime time;
+  final String? imagePath;
+  final String? id;
+}
